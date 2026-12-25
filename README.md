@@ -86,7 +86,7 @@ CLI flags: `--data-dir` (or env `STL_DATA_DIR`), `--scope default|americas|gc-na
 
 ## Live demo
 
-See the repository description / Devpost page for the live Vercel URL (added after deployment).
+Live app (Vercel, static build of `web/`): https://c9-prep-desk.vercel.app
 
 ## Data files in this repository
 
