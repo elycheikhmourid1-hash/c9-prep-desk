@@ -1,0 +1,47 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test-and-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Python dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run pipeline tests
+        run: python -m pytest -q tests
+
+      - name: Check no raw GRID data is committed
+        run: |
+          if find . -path ./web/node_modules -prune -o \( -name '*.zst' -o -name '*.jsonl' \) -print | grep -q .; then
+            echo "Raw GRID data found in repository" && exit 1
+          fi
+          echo "OK: no raw GRID files"
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+
+      - name: Install web dependencies
+        run: cd web && npm ci
+
+      - name: Type-check
+        run: cd web && npx tsc --noEmit
+
+      - name: Build web app
+        run: cd web && npm run build

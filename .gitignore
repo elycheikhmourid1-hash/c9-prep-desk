@@ -1,0 +1,32 @@
+# Sky's The Limit 2026 GRID hackathon data: licensed, must never be committed
+grid-data/
+stl-hackathon-2026-grid-starter/
+*.zst
+*.jsonl
+data/raw/
+scratch/
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Node / web
+node_modules/
+web/node_modules/
+dist/
+web/dist/
+.vite/
+
+# OS / editor noise
+.DS_Store
+*.log
+
+# Full combined aggregate (21 MB) is a local pipeline output; the web app loads per-team slices
+web/public/data/briefs.json
+
+# JetBrains IDE personal files
+.idea/workspace.xml
+.idea/shelf/
+.idea/httpRequests/
